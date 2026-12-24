@@ -10,6 +10,7 @@ const cs: SiteStrings = {
   nav: {
     home: 'Domů',
     projects: 'Moje práce',
+    about: 'O mně',
     contact: 'Kontakty',
     navigate: 'Navigace',
   },
@@ -19,6 +20,16 @@ const cs: SiteStrings = {
     lead: 'Věnuji se embedded vývoji v C a programování v Pythonu. Působím v Eledio v Brně.',
     work: {
       title: 'Čemu se věnuji',
+      architecture: {
+        title: 'Architektura a integrace',
+        description:
+          'V Eledio mám na starosti softwarovou architekturu a propojení jednotlivých částí do jednoho celku: od firmwaru v zařízeních přes testování ve výrobě po webové služby. Dávám přednost jasným rozhraním a řešením, která jde nasadit postupně.',
+      },
+      timeSystems: {
+        title: 'Hodiny a systémy jednotného času',
+        description:
+          'V Elekonu mám na starosti vývoj hlavních hodin MOBATIME HN 60, které řídí jednotný čas například ve školách a menších provozech. Jako softwarový vedoucí vedu také vývoj digitálních hodin generace 4. Ty kromě času a data umí zobrazit teplotu nebo stopky a synchronizují se i po síti přes NTP.',
+      },
       embedded: {
         title: 'Programování embedded v jazyce C',
         description:
@@ -65,6 +76,34 @@ const cs: SiteStrings = {
         description:
           'Moje přijaté příspěvky: historie testů v panelu operátora, ukládání do souborů JSON jako alternativa k CouchDB, oprava ukládání reportů z testů a český překlad.',
       },
+      semaphore: {
+        title: 'Příspěvek: semaphoreui/semaphore',
+        description:
+          'Přijaté příspěvky do webového rozhraní pro Ansible, Terraform a další nástroje: výběr playbooku ze seznamu souborů v repozitáři místo ručního psaní cesty a český překlad.',
+      },
+    },
+    caseStudy: {
+      title: 'HardPy bez databáze',
+      lead: 'Případová studie z open source: nové úložiště pro nástroj na testování zařízení.',
+      problem: {
+        title: 'Problém',
+        text: 'HardPy, open-source nástroj pro testování zařízení, potřeboval ke svému běhu databázi CouchDB. Pro vývoj, ukázky a menší nasazení to byla zbytečná překážka.',
+      },
+      solution: {
+        title: 'Řešení',
+        text: 'Společné rozhraní pro úložiště a k němu nová varianta, která ukládá data do souborů JSON. Panel operátora sám pozná, které úložiště se používá.',
+      },
+      result: {
+        title: 'Výsledek',
+        text: 'HardPy jde spustit bez externí databáze a stávající instalace fungují beze změny. Úprava je součástí projektu od prosince 2025.',
+      },
+      link: 'Zobrazit pull request',
+    },
+    about: {
+      title: 'O mně',
+      text: 'Jsem vývojář z Brna a pohybuji se na pomezí hardwaru a softwaru. Začínám u firmwaru v C, pokračuji nástroji v Pythonu a končím u integrace celého systému. Knihovny, které se mohou hodit i ostatním, zveřejňuji jako open source a přispívám do projektů, které sám používám.',
+      companies: 'Vedle Eledio působím také ve firmě Elekon, kde se věnuji hodinám a systémům jednotného času MOBATIME.',
+      contact: 'Ozvěte se mi, pokud řešíte embedded vývoj, testování zařízení nebo propojení hardwaru s webovými službami.',
     },
   },
 

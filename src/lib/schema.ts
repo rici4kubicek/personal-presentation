@@ -24,7 +24,10 @@ export function createPersonSchema(): WithContext<Person> {
     name: siteConfig.name,
     url: siteConfig.url,
     jobTitle: siteConfig.jobTitle,
-    worksFor: { '@type': 'Organization', name: 'Eledio' },
+    worksFor: [
+      { '@type': 'Organization', name: 'Eledio' },
+      { '@type': 'Organization', name: 'Elekon' },
+    ],
     address: { '@type': 'PostalAddress', addressLocality: 'Brno' },
     sameAs: siteConfig.contacts.filter((c) => c.href.startsWith('https:')).map((c) => c.href),
   };

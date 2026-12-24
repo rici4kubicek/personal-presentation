@@ -29,5 +29,6 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { label: 'nav.home', href: '/', icon: 'house' },
   { label: 'nav.projects', href: '/#projects', icon: 'layers' },
+  { label: 'nav.about', href: '/#about', icon: 'user' },
   { label: 'nav.contact', href: '/contact', icon: 'mail' },
 ];
