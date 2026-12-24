@@ -1,0 +1,26 @@
+---
+/**
+ * The 404 page. A static host serves one 404.html for every unknown address,
+ * so this page carries every language, the default one first.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import { defaultLocale, getLocaleTag, locales, localizeRoute, useTranslations } from '@/i18n';
+
+const t = useTranslations(defaultLocale);
+const others = locales.filter((locale) => locale !== defaultLocale).map((locale) => ({ locale, t: useTranslations(locale) }));
+---
+
+<LandingLayout title={t('notFound.title')} description={t('notFound.text')} noindex>
+  <RocketHero icon="compass" size="page" badge="404" lines={[t('notFound.title')]} lead={t('notFound.text')}>
+    <Button slot="actions" href={localizeRoute('home', defaultLocale)} size="lg" leadingIcon="arrow-left">{t('notFound.backHome')}</Button>
+    {others.map(({ locale, t }) => (
+      <div lang={getLocaleTag(locale)} class="mt-14">
+        <h2 class="text-foreground font-display text-2xl">{t('notFound.title')}</h2>
+        <p class="text-foreground-secondary mt-3 mb-6">{t('notFound.text')}</p>
+        <Button href={localizeRoute('home', locale)} variant="secondary" size="lg" leadingIcon="arrow-left">{t('notFound.backHome')}</Button>
+      </div>
+    ))}
+  </RocketHero>
+</LandingLayout>

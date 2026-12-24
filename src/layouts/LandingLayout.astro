@@ -1,0 +1,53 @@
+---
+/** Every page: the header, the footer and the theme's effects around it. */
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import LightField from '@/components/fx/LightField.astro';
+import Spotlight from '@/components/fx/Spotlight.astro';
+import Motion from '@/components/fx/Motion.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  nofollow?: boolean;
+  /** The page opens with RocketHero (most pages); false for one that
+   *  doesn't, such as a project's page, so the header starts as the page's. */
+  hero?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  noindex = false,
+  nofollow = false,
+  hero = true,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  imageAlt={imageAlt}
+  noindex={noindex}
+  nofollow={nofollow}
+>
+  <SiteHeader slot="header" hero={hero} />
+
+  {/* The moving light behind the page, the pointer light on cards, and
+      sections that rise into view (aurora.config.mjs → motion). */}
+  <LightField />
+  <Spotlight />
+  {aurora.motion && <Motion />}
+
+  <slot />
+
+  <SiteFooter slot="footer" background="secondary" showCopyright={false} />
+</BaseLayout>

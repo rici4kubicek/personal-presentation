@@ -1,0 +1,37 @@
+---
+/**
+ * The privacy page. The text is in src/i18n/privacy/<locale>.astro. Keep it in
+ * step with what the site does, and update the date with it.
+ */
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import en from '@/i18n/privacy/en.astro';
+import cs from '@/i18n/privacy/cs.astro';
+import { getLocaleTag, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const texts: Record<Locale, AstroComponentFactory> = { en, cs };
+const Privacy = texts[locale];
+
+/** When the text last changed. */
+const updated = new Date('2026-12-24');
+const date = updated.toLocaleDateString(getLocaleTag(locale), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<LandingLayout title={t('privacy.title')} description={t('privacy.description')}>
+  <RocketHero icon="shield-check" size="page" lines={[t('privacy.title')]} lead={t('privacy.description')} />
+
+  <Section tone="secondary" inner="">
+    <div class="prose prose-lg prose-headings:font-display dark:prose-invert max-w-[68ch]">
+      <p class="text-sm">{t('privacy.updated', { date })}</p>
+      <Privacy />
+    </div>
+  </Section>
+</LandingLayout>

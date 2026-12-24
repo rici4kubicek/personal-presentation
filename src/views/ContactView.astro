@@ -1,0 +1,28 @@
+---
+/** The contact page: the same contacts as on the home page. */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import Portrait from '@/components/site/Portrait.astro';
+import ContactTiles from '@/components/site/ContactTiles.astro';
+import siteConfig from '@/config/site.config';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<LandingLayout title={t('meta.contact.title')} description={t('meta.contact.description')}>
+  <RocketHero icon="mail" size="page" id="contact-title" badge={siteConfig.name} lines={[t('contact.title')]}>
+    <Portrait slot="top" />
+  </RocketHero>
+
+  <Section tone="secondary" aria-labelledby="contact-title">
+    <h2 class="sr-only">{t('contact.title')}</h2>
+    <ContactTiles />
+  </Section>
+</LandingLayout>

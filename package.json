@@ -2,53 +2,44 @@
   "name": "personal-presentation",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
-    "node": "22.x"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build",
-    "lint": "vue-cli-service lint",
-    "i18n:report": "vue-cli-service i18n:report --src './src/**/*.?(js|vue)' --locales './src/locales/**/*.json'"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run"
   },
   "dependencies": {
-    "core-js": "^3.6.5",
-    "sass": "^1.89.0",
-    "sass-loader": "^10.1.1",
-    "vue": "^2.6.11",
-    "vue-analytics": "^5.22.1",
-    "vue-i18n": "^8.17.3",
-    "vue-material": "^1.0.0-beta-15",
-    "vue-router": "^3.5.1"
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "astro": "7.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide": "^1.83.0",
+    "schema-dts": "^2.1.0",
+    "sharp": "^0.35.5",
+    "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
-    "@intlify/vue-i18n-loader": "^1.0.0",
-    "@vue/cli-plugin-babel": "~4.5.0",
-    "@vue/cli-plugin-eslint": "~4.5.0",
-    "@vue/cli-service": "~4.5.0",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^6.7.2",
-    "eslint-plugin-vue": "^6.2.2",
-    "vue-cli-plugin-i18n": "~1.0.1",
-    "vue-template-compiler": "^2.6.11"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {}
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.2",
+    "globals": "^17.14.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
 }
