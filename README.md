@@ -35,8 +35,9 @@ npm install
 | Page layout | `src/views/` |
 | Colours | `src/styles/theme.css` and `src/config/colors.mjs` |
 
-A new project needs an entry in `site.config.ts` and its title and description, under the same
-id, in both translation files.
+A new project needs an entry in `site.config.ts` (repository, package or documentation link, code
+example) and its title, description, three features and the second link's label, under the same id,
+in both translation files.
 
 ## Configuration
 
