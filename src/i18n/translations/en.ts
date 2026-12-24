@@ -12,6 +12,7 @@ const en = {
   nav: {
     home: 'Home',
     projects: 'My Work',
+    about: 'About me',
     contact: 'Contacts',
     navigate: 'Navigation',
   },
@@ -21,6 +22,16 @@ const en = {
     lead: "I work on embedded development in C and programming in Python. I'm with Eledio, based in Brno.",
     work: {
       title: 'What I am doing',
+      architecture: {
+        title: 'Architecture and integration',
+        description:
+          "At Eledio I'm responsible for software architecture and for connecting the individual parts into one system: from device firmware through production testing to web services. I prefer clear interfaces and solutions that can be rolled out step by step.",
+      },
+      timeSystems: {
+        title: 'Clocks and time systems',
+        description:
+          'At Elekon I am in charge of developing the MOBATIME HN 60 master clock, which keeps clocks in sync in places such as schools and smaller facilities. As software lead, I also head the development of generation 4 digital clocks. Besides the time and date, they can show temperature or a stopwatch, and they can synchronize over the network using NTP.',
+      },
       embedded: {
         title: 'Programming of embedded in C',
         description:
@@ -67,6 +78,34 @@ const en = {
         description:
           'My merged contributions: test history in the operator panel, JSON file storage as an alternative to CouchDB, a fix for saving test reports, and the Czech translation.',
       },
+      semaphore: {
+        title: 'Contribution: semaphoreui/semaphore',
+        description:
+          'Merged contributions to a web interface for Ansible, Terraform and other tools: choosing a playbook from a list of files in the repository instead of typing its path, and the Czech translation.',
+      },
+    },
+    caseStudy: {
+      title: 'HardPy without a database',
+      lead: 'A case study from open source: new storage for a device testing tool.',
+      problem: {
+        title: 'Problem',
+        text: 'HardPy, an open-source tool for testing devices, needed a CouchDB database to run. For development, demos and smaller deployments, that was an unnecessary obstacle.',
+      },
+      solution: {
+        title: 'Solution',
+        text: 'A common storage interface, with a new option that saves data to JSON files. The operator panel detects by itself which storage is in use.',
+      },
+      result: {
+        title: 'Result',
+        text: 'HardPy can run without an external database, and existing installations work unchanged. The change has been part of the project since December 2025.',
+      },
+      link: 'View the pull request',
+    },
+    about: {
+      title: 'About me',
+      text: "I'm a developer from Brno working where hardware meets software. I start with firmware in C, continue with tools in Python and finish with the integration of the whole system. I publish libraries that may be useful to others as open source, and I contribute to projects I use myself.",
+      companies: 'Besides Eledio, I also work with Elekon on MOBATIME clocks and time systems.',
+      contact: "Get in touch if you're dealing with embedded development, device testing or connecting hardware to web services.",
     },
   },
 

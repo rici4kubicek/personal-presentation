@@ -65,12 +65,33 @@ const t = useTranslations(locale);
     </div>
   </Section>
 
-  <Section tone="secondary" aria-labelledby="contributions-title">
+  <Section tone="secondary" aria-labelledby="case-study-title">
+    <SectionHead id="case-study-title" title={t('home.caseStudy.title')} lead={t('home.caseStudy.lead')} />
+    <div class="grid gap-6 lg:grid-cols-3">
+      <ProofTile icon="circle-alert" title={t('home.caseStudy.problem.title')}>{t('home.caseStudy.problem.text')}</ProofTile>
+      <ProofTile icon="wrench" title={t('home.caseStudy.solution.title')}>{t('home.caseStudy.solution.text')}</ProofTile>
+      <ProofTile icon="circle-check" title={t('home.caseStudy.result.title')}>{t('home.caseStudy.result.text')}</ProofTile>
+    </div>
+    <div class="flex justify-center">
+      <Button variant="secondary" href={siteConfig.caseStudy.href} leadingIcon="github">{t('home.caseStudy.link')}</Button>
+    </div>
+  </Section>
+
+  <Section aria-labelledby="contributions-title">
     <SectionHead id="contributions-title" title={t('home.contributions.title')} />
-    <div class="mx-auto grid w-full max-w-md gap-6">
+    <div class="mx-auto grid w-full max-w-4xl gap-6 md:grid-cols-2">
       {siteConfig.contributions.map(({ id, href }) => (
         <ProofTile href={href} icon="github" title={t(`home.contributions.${id}.title`)}>{t(`home.contributions.${id}.description`)}</ProofTile>
       ))}
+    </div>
+  </Section>
+
+  <Section id="about" tone="secondary" class="scroll-mt-16" aria-labelledby="about-title">
+    <SectionHead id="about-title" title={t('home.about.title')} />
+    <div class="mx-auto flex max-w-2xl flex-col gap-4 text-lg leading-relaxed text-foreground-muted">
+      <p>{t('home.about.text')}</p>
+      <p>{t('home.about.companies')}</p>
+      <p>{t('home.about.contact')}</p>
     </div>
   </Section>
 
