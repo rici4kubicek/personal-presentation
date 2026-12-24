@@ -23,7 +23,7 @@ const siteConfig = {
     { id: 'linkedin', icon: 'linkedin', href: 'https://www.linkedin.com/in/richard-kub%C3%AD%C4%8Dek-119635aa/' },
   ],
 
-  /** "What I am doing": the text is `home.work.<id>`. */
+  /** "What I do": the text is `home.work.<id>`. */
   work: [
     { id: 'architecture', icon: 'network' },
     { id: 'timeSystems', icon: 'clock' },

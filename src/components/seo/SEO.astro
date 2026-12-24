@@ -1,6 +1,6 @@
 ---
 import siteConfig from '@/config/site.config';
-import face from '@/assets/face.png';
+import share from '@/assets/share.png';
 import { canonicalPath, getLocale, getLocaleTag } from '@/i18n';
 
 interface Props {
@@ -26,15 +26,15 @@ const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name
 
 const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 
-// The share image: the page's own, or the portrait
-const ogImage = new URL(image ?? face.src, Astro.site).toString();
+// The share image: the page's own, or the banner with the name and job title
+const ogImage = new URL(image ?? share.src, Astro.site).toString();
 
 const robotsContent = [noindex ? 'noindex' : 'index', nofollow ? 'nofollow' : 'follow'].join(', ');
 
 // og:locale uses language_TERRITORY (en_US, cs_CZ)
 const locale = getLocaleTag(getLocale(Astro)).replace('-', '_');
 
-// Determine OG image metadata — width and height are known for the portrait
+// Determine OG image metadata — width and height are known for the banner
 const isDefaultOgImage = !image;
 const extToMime: Record<string, string> = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
@@ -61,13 +61,13 @@ const ogImageType = isDefaultOgImage ? 'image/png' : getImageType(ogImage);
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:locale" content={locale} />
-<meta property="og:image:alt" content={imageAlt || siteConfig.name} />
-{isDefaultOgImage && <meta property="og:image:width" content={String(face.width)} />}
-{isDefaultOgImage && <meta property="og:image:height" content={String(face.height)} />}
+<meta property="og:image:alt" content={imageAlt || `${siteConfig.name}, ${siteConfig.jobTitle}`} />
+{isDefaultOgImage && <meta property="og:image:width" content={String(share.width)} />}
+{isDefaultOgImage && <meta property="og:image:height" content={String(share.height)} />}
 {ogImageType && <meta property="og:image:type" content={ogImageType} />}
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
