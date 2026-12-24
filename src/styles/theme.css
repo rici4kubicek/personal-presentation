@@ -172,7 +172,7 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
  */
 :root {
   --theme-radius-button: 9999px;
-  /* The site shows no code, so there's no web font for it. */
+  /* The short code examples use the system's font, so there's no web font for them. */
   --theme-font-mono: ui-monospace, monospace;
 }
 

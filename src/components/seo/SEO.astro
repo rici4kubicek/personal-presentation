@@ -21,7 +21,8 @@ const {
   nofollow = false,
 } = Astro.props;
 
-const pageTitle = title ? `${title} — ${siteConfig.name}` : siteConfig.name;
+/* The home page passes no title: it gets the name and the job title. */
+const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — ${siteConfig.jobTitle}`;
 
 const canonicalURL = new URL(canonicalPath(Astro.url.pathname), Astro.site);
 

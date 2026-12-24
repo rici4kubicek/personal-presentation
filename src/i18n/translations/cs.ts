@@ -3,8 +3,8 @@ import type { SiteStrings } from './en';
 
 const cs: SiteStrings = {
   meta: {
-    home: { title: 'Domovská stránka', description: 'V Eledio v Brně působím jako Software Architecture & Integration Lead. Věnuji se embedded vývoji v C a programování v Pythonu.' },
-    contact: { title: 'Kontakty', description: 'Richard Kubíček - kontakty.' },
+    home: { description: 'V Eledio v Brně působím jako Software Architecture & Integration Lead. Věnuji se embedded vývoji v C a programování v Pythonu.' },
+    contact: { title: 'Kontakty', description: 'E-mail, GitHub a LinkedIn: Richard Kubíček, Software Architecture & Integration Lead v Eledio v Brně.' },
   },
 
   nav: {
@@ -32,24 +32,38 @@ const cs: SiteStrings = {
     },
     projects: {
       title: 'Moje práce',
+      example: 'Ukázka kódu',
       statistics: {
         title: 'PlatformIO knihovna: Statistics',
         description: 'Znovupoužitelná statistická knihovna pro embedded projekty na PlatformIO.',
+        feature1: 'Průměr, rozptyl a směrodatná odchylka bez floatu pro celočíselné typy',
+        feature2: 'Vhodná pro čipy bez FPU, například Cortex-M0',
+        feature3: 'Vyhlazovací filtry a lineární regrese',
+        more: 'PlatformIO',
       },
       softwareTimer: {
         title: 'PlatformIO knihovna: Software Timer',
         description: 'Knihovna softwarového časovače pro embedded systémy na PlatformIO.',
+        feature1: 'Odolná proti přetečení 32bitových hodin',
+        feature2: 'Jen dva soubory a 12 bajtů na časovač na 32bitových systémech',
+        feature3: 'Funguje s libovolným zdrojem času, bez OS i s RTOS',
+        more: 'PlatformIO',
       },
       superfaktura: {
         title: 'Knihovna: Eledio/superfaktura-client',
         description: 'Klientská knihovna pro integraci API SuperFaktura.',
+        feature1: 'Vytvoří fakturu a stáhne ji jako PDF',
+        feature2: 'Pracuje s kontakty a bankovními účty',
+        feature3: 'Napsaná v Pythonu',
+        more: 'Dokumentace',
       },
     },
     contributions: {
       title: 'Příspěvky',
       hardpy: {
         title: 'Příspěvek: everypinio/hardpy',
-        description: 'Jen dílčí contribution (vybrané úpravy), nejde o moje hlavní autorské dílo.',
+        description:
+          'Moje přijaté příspěvky: historie testů v panelu operátora, ukládání do souborů JSON jako alternativa k CouchDB, oprava ukládání reportů z testů a český překlad.',
       },
     },
   },

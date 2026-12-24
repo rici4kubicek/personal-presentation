@@ -10,6 +10,7 @@ import RocketHero from '@/components/site/RocketHero.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
 import ProofTile from '@/components/site/ProofTile.astro';
+import ProjectTile from '@/components/site/ProjectTile.astro';
 import Portrait from '@/components/site/Portrait.astro';
 import ContactTiles from '@/components/site/ContactTiles.astro';
 import siteConfig from '@/config/site.config';
@@ -24,7 +25,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<LandingLayout title={t('meta.home.title')} description={t('meta.home.description')}>
+<LandingLayout description={t('meta.home.description')}>
   <JsonLd schema={createPersonSchema()} />
 
   <RocketHero icon="user" badge={t('home.title')} lines={[`${siteConfig.name} —`, siteConfig.jobTitle]} lead={t('home.lead')}>
@@ -46,9 +47,20 @@ const t = useTranslations(locale);
 
   <Section id="projects" class="scroll-mt-16" aria-labelledby="projects-title">
     <SectionHead id="projects-title" title={t('home.projects.title')} />
-    <div class="grid gap-6 md:grid-cols-3">
-      {siteConfig.projects.map(({ id, href }) => (
-        <ProofTile href={href} icon="github" title={t(`home.projects.${id}.title`)}>{t(`home.projects.${id}.description`)}</ProofTile>
+    <div class="grid gap-6 lg:grid-cols-3">
+      {siteConfig.projects.map(({ id, href, more, code }) => (
+        <ProjectTile
+          icon="github"
+          title={t(`home.projects.${id}.title`)}
+          description={t(`home.projects.${id}.description`)}
+          features={(['feature1', 'feature2', 'feature3'] as const).map((key) => t(`home.projects.${id}.${key}`))}
+          exampleLabel={t('home.projects.example')}
+          code={code}
+          links={[
+            { label: 'GitHub', href },
+            { label: t(`home.projects.${id}.more`), href: more },
+          ]}
+        />
       ))}
     </div>
   </Section>

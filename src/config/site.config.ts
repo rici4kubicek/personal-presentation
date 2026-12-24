@@ -29,15 +29,57 @@ const siteConfig = {
     { id: 'python', icon: 'code' },
   ],
 
-  /** "My Work": the text is `home.projects.<id>`. */
+  /**
+   * "My Work": the text is `home.projects.<id>`. `more` is the package or the
+   * documentation; `code` is a short example of the library's real API.
+   */
   projects: [
-    { id: 'statistics', href: 'https://github.com/rici4kubicek/statistics' },
-    { id: 'softwareTimer', href: 'https://github.com/rici4kubicek/software-timer' },
-    { id: 'superfaktura', href: 'https://github.com/Eledio/superfaktura-client' },
+    {
+      id: 'statistics',
+      href: 'https://github.com/rici4kubicek/statistics',
+      more: 'https://registry.platformio.org/libraries/rici4kubicek/Statistics',
+      code: `#include "exponential_smoothing_i32.h"
+
+ExponentialSmoothingI32 ema;
+
+/* alpha = 1/4, fixed-point */
+ExponentialSmoothingI32_Init(&ema, 2,
+    EXPONENTIAL_SMOOTHING_I32_FRAC_DEFAULT, 0);
+
+ExponentialSmoothingI32_Process(&ema, 100);
+int32_t value = ExponentialSmoothingI32_GetValue(&ema);`,
+    },
+    {
+      id: 'softwareTimer',
+      href: 'https://github.com/rici4kubicek/software-timer',
+      more: 'https://registry.platformio.org/libraries/rici4kubicek/SoftwareTimer',
+      code: `#include "software_timer.h"
+
+SoftwareTimer timer;
+
+SoftwareTimer_Init(HAL_GetTick);
+SoftwareTimer_Set(&timer, 1000);
+
+while (1) {
+    if (SoftwareTimer_IsExpired(&timer)) {
+        SoftwareTimer_Set(&timer, 1000);
+    }
+}`,
+    },
+    {
+      id: 'superfaktura',
+      href: 'https://github.com/Eledio/superfaktura-client',
+      more: 'https://eledio.github.io/superfaktura-client',
+      code: `from pprint import pprint
+
+from superfaktura.utils.country import country_list
+
+pprint(country_list())`,
+    },
   ],
 
   /** "Contributions": the text is `home.contributions.<id>`. */
-  contributions: [{ id: 'hardpy', href: 'https://github.com/everypinio/hardpy' }],
+  contributions: [{ id: 'hardpy', href: 'https://github.com/everypinio/hardpy/pulls?q=is%3Apr+is%3Amerged+author%3Arici4kubicek' }],
 } as const;
 
 export default siteConfig;

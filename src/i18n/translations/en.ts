@@ -5,8 +5,8 @@
  */
 const en = {
   meta: {
-    home: { title: 'Home Page', description: "I'm Software Architecture & Integration Lead at Eledio in Brno. I work on embedded development in C and programming in Python." },
-    contact: { title: 'Contacts', description: 'Richard Kubíček - contact page.' },
+    home: { description: "I'm Software Architecture & Integration Lead at Eledio in Brno. I work on embedded development in C and programming in Python." },
+    contact: { title: 'Contacts', description: 'Email, GitHub and LinkedIn of Richard Kubíček, Software Architecture & Integration Lead at Eledio in Brno.' },
   },
 
   nav: {
@@ -34,24 +34,38 @@ const en = {
     },
     projects: {
       title: 'My Work',
+      example: 'Code example',
       statistics: {
         title: 'PlatformIO Library: Statistics',
         description: 'Reusable statistics library for embedded projects on PlatformIO.',
+        feature1: 'Mean, variance and standard deviation without floating point for integer types',
+        feature2: 'Suited to chips without an FPU, such as Cortex-M0',
+        feature3: 'Smoothing filters and linear regression',
+        more: 'PlatformIO',
       },
       softwareTimer: {
         title: 'PlatformIO Library: Software Timer',
         description: 'Software timer library for embedded systems on PlatformIO.',
+        feature1: 'Safe when the 32-bit clock overflows',
+        feature2: 'Only two files and 12 bytes per timer on 32-bit systems',
+        feature3: 'Works with any clock source, bare-metal or RTOS',
+        more: 'PlatformIO',
       },
       superfaktura: {
         title: 'Library: Eledio/superfaktura-client',
         description: 'Client library for SuperFaktura API integration.',
+        feature1: 'Creates invoices and downloads them as PDF',
+        feature2: 'Works with contacts and bank accounts',
+        feature3: 'Written in Python',
+        more: 'Documentation',
       },
     },
     contributions: {
       title: 'Contributions',
       hardpy: {
         title: 'Contribution: everypinio/hardpy',
-        description: 'Partial contribution only (selected improvements), not my main authored project.',
+        description:
+          'My merged contributions: test history in the operator panel, JSON file storage as an alternative to CouchDB, a fix for saving test reports, and the Czech translation.',
       },
     },
   },
