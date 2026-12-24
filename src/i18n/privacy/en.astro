@@ -1,0 +1,40 @@
+---
+/**
+ * The privacy page in English; cs.astro is its Czech version. It describes only
+ * what the code does: Analytics.astro and ConsentBanner.astro in strict mode
+ * (consent.config.ts), theme-script.js, the self-hosted fonts and firebase.json.
+ */
+import siteConfig from '@/config/site.config';
+
+const email = siteConfig.contacts[0].href;
+---
+
+<h2>Google Analytics</h2>
+<p>
+  This website uses Google Analytics only if you agree in the cookie banner. Until then, no Google
+  Analytics script is loaded and no analytics data is sent. If you agree, your browser loads the
+  script from Google, sends Google data about your visit and stores Google Analytics cookies (their
+  names start with <code>_ga</code>). Advertising storage and personalization are always switched off.
+</p>
+<p>
+  You can change your choice at any time with the shield button in the bottom left corner of the page.
+  If you withdraw your consent, pages you open afterwards no longer load Google Analytics. Cookies it
+  has already stored stay in your browser until they expire or you delete them.
+</p>
+
+<h2>What is stored in your browser</h2>
+<p>Besides those cookies, the website keeps two items in your browser's local storage:</p>
+<ul>
+  <li>your answer in the cookie banner and when you gave it;</li>
+  <li>light or dark mode, if you choose it with the button in the header.</li>
+</ul>
+<p>You can delete them by clearing this website's data in your browser.</p>
+
+<h2>Hosting and fonts</h2>
+<p>
+  The website is hosted on Firebase Hosting, a Google service, which receives your IP address when it
+  delivers a page. The fonts come from this website itself. There is no contact form.
+</p>
+
+<h2>Contact</h2>
+<p>If you have a question about this page, <a href={email}>send me an email</a>.</p>

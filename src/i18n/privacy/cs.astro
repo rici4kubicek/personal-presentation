@@ -1,0 +1,36 @@
+---
+/** The privacy page in Czech; see en.astro. */
+import siteConfig from '@/config/site.config';
+
+const email = siteConfig.contacts[0].href;
+---
+
+<h2>Google Analytics</h2>
+<p>
+  Tento web používá Google Analytics, jen pokud s tím souhlasíte v liště cookies. Do té doby se skript
+  Google Analytics nenačte a žádná analytická data se neodesílají. Pokud souhlasíte, váš prohlížeč
+  načte skript z Googlu, odesílá Googlu údaje o vaší návštěvě a uloží cookies Google Analytics (jejich
+  názvy začínají <code>_ga</code>). Reklamní úložiště a personalizace jsou vždy vypnuté.
+</p>
+<p>
+  Svou volbu můžete kdykoli změnit tlačítkem se štítem v levém dolním rohu stránky. Když souhlas
+  odvoláte, stránky, které otevřete potom, už Google Analytics nenačtou. Cookies, které se už uložily,
+  zůstanou v prohlížeči, dokud nevyprší nebo je nesmažete.
+</p>
+
+<h2>Co se ukládá ve vašem prohlížeči</h2>
+<p>Kromě těchto cookies web ukládá dvě položky do místního úložiště prohlížeče:</p>
+<ul>
+  <li>vaši odpověď v liště cookies a čas, kdy jste ji zvolili;</li>
+  <li>světlý nebo tmavý režim, pokud si ho vyberete tlačítkem v záhlaví.</li>
+</ul>
+<p>Smažete je vymazáním dat tohoto webu v prohlížeči.</p>
+
+<h2>Hosting a písma</h2>
+<p>
+  Web běží na službě Firebase Hosting od Googlu, která při doručení stránky dostane vaši IP adresu.
+  Písma se načítají přímo z tohoto webu. Web nemá kontaktní formulář.
+</p>
+
+<h2>Kontakt</h2>
+<p>Máte-li k této stránce dotaz, <a href={email}>napište mi e-mail</a>.</p>

@@ -1,0 +1,69 @@
+---
+/**
+ * The home page. The words are under `home` in src/i18n/translations/<locale>.ts,
+ * the links in src/config/site.config.ts.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import Portrait from '@/components/site/Portrait.astro';
+import ContactTiles from '@/components/site/ContactTiles.astro';
+import siteConfig from '@/config/site.config';
+import { createPersonSchema } from '@/lib/schema';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<LandingLayout title={t('meta.home.title')} description={t('meta.home.description')}>
+  <JsonLd schema={createPersonSchema()} />
+
+  <RocketHero icon="user" badge={t('home.title')} lines={[`${siteConfig.name} —`, siteConfig.jobTitle]} lead={t('home.lead')}>
+    <Portrait slot="top" />
+    <Fragment slot="actions">
+      <Button size="lg" href="#projects" leadingIcon="layers">{t('home.projects.title')}</Button>
+      <Button size="lg" variant="secondary" href={localizeRoute('contact', locale)} leadingIcon="mail">{t('contact.title')}</Button>
+    </Fragment>
+  </RocketHero>
+
+  <Section tone="secondary" aria-labelledby="work-title">
+    <SectionHead id="work-title" title={t('home.work.title')} />
+    <div class="grid gap-6 md:grid-cols-2">
+      {siteConfig.work.map(({ id, icon }) => (
+        <ProofTile icon={icon} title={t(`home.work.${id}.title`)}>{t(`home.work.${id}.description`)}</ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="projects" class="scroll-mt-16" aria-labelledby="projects-title">
+    <SectionHead id="projects-title" title={t('home.projects.title')} />
+    <div class="grid gap-6 md:grid-cols-3">
+      {siteConfig.projects.map(({ id, href }) => (
+        <ProofTile href={href} icon="github" title={t(`home.projects.${id}.title`)}>{t(`home.projects.${id}.description`)}</ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="secondary" aria-labelledby="contributions-title">
+    <SectionHead id="contributions-title" title={t('home.contributions.title')} />
+    <div class="mx-auto grid w-full max-w-md gap-6">
+      {siteConfig.contributions.map(({ id, href }) => (
+        <ProofTile href={href} icon="github" title={t(`home.contributions.${id}.title`)}>{t(`home.contributions.${id}.description`)}</ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  <Section aria-labelledby="contact-title">
+    <SectionHead id="contact-title" title={t('contact.title')} />
+    <ContactTiles />
+  </Section>
+</LandingLayout>

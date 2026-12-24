@@ -1,0 +1,16 @@
+---
+/** The contacts (site.config.ts → contacts) as linked tiles: home and contact page. */
+import ProofTile from '@/components/site/ProofTile.astro';
+import siteConfig from '@/config/site.config';
+import { getLocale, useTranslations } from '@/i18n';
+
+const t = useTranslations(getLocale(Astro));
+---
+
+<div class="grid gap-6 md:grid-cols-3">
+  {siteConfig.contacts.map(({ id, icon, href }) => (
+    <ProofTile href={href} icon={icon} title={t(`contact.items.${id}.title`)}>
+      {t(`contact.items.${id}.text`)}
+    </ProofTile>
+  ))}
+</div>

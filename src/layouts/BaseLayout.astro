@@ -1,0 +1,114 @@
+---
+import '@/styles/global.css';
+import SEO from '@/components/seo/SEO.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import Analytics from '@/components/layout/Analytics.astro';
+import ConsentBanner from '@/components/ui/overlay/ConsentBanner/ConsentBanner.astro';
+import { Font } from 'astro:assets';
+import { createWebsiteSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+import { aurora } from '@/config/aurora.config.mjs';
+import InlineScript from '@/components/seo/InlineScript.astro';
+import themeScript from './theme-script.js?raw';
+import { fontData } from 'astro:assets';
+import { defaultLocale, getAlternates, getLocale, getLocaleTag, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  nofollow?: boolean;
+  /** hreflang alternates. Defaults to the matching route in every enabled locale. */
+  alternates?: { locale: Locale; href: string }[];
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  noindex = false,
+  nofollow = false,
+  alternates = getAlternates(Astro.url.pathname),
+} = Astro.props;
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+// Every family registered in astro.config.mjs. The first two are preloaded:
+// the body font and the heading font (Manrope and Outfit), both used above
+// the fold. Without the preload the heading font was found only once the CSS
+// was read, the longest chain on a phone in Lighthouse.
+const fontVariables = Object.keys(fontData) as (keyof typeof fontData)[];
+const preloadFonts = fontVariables
+  .slice(0, 2)
+  .map((v) => fontData[v]?.[0]?.src[0]?.url)
+  .filter((url): url is string => Boolean(url));
+const xDefault = alternates.find((a) => a.locale === defaultLocale);
+
+---
+
+<!doctype html>
+<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={siteConfig.defaultTheme} data-color={aurora.color}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Fonts (Astro Fonts API: self-hosted, preloaded, metric-matched fallbacks) -->
+    {/* Preload only the Latin face. Other subsets load when a page needs them. */}
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {fontVariables.map((cssVariable) => <Font cssVariable={cssVariable} />)}
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+
+    <!-- SEO -->
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      noindex={noindex}
+      nofollow={nofollow}
+    />
+
+    <!-- Alternate languages (only when more than one locale is enabled) -->
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={getLocaleTag(alt.locale)} href={new URL(alt.href, Astro.site)} />
+    ))}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.href, Astro.site)} />}
+
+    <!-- JSON-LD Structured Data -->
+    <JsonLd schema={createWebsiteSchema(t('home.lead'))} />
+
+    <!-- Analytics (loads if PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is set) -->
+    <Analytics />
+
+    <!-- Theme script (runs before render to prevent flash) -->
+    <InlineScript code={themeScript} />
+  </head>
+
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <!-- Skip to content link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+    >
+      {t('a11y.skipToContent')}
+    </a>
+
+    <slot name="header" />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <slot name="footer" />
+
+    <ConsentBanner />
+  </body>
+</html>
