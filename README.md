@@ -30,6 +30,7 @@ npm install
 | All texts | `src/i18n/translations/en.ts` and `cs.ts` |
 | Name, job title, contacts, links to projects | `src/config/site.config.ts` |
 | Photo | `src/assets/face.png` |
+| Photo in "About me" | `src/assets/sailing.jpg` |
 | Share image (1200 × 630; contains the photo, name and job title) | `src/assets/share.png` |
 | Menu and pages | `src/config/nav.config.ts` |
 | Privacy page (update its date in `src/views/PrivacyView.astro`) | `src/i18n/privacy/en.astro` and `cs.astro` |

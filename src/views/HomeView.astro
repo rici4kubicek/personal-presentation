@@ -3,6 +3,8 @@
  * The home page. The words are under `home` in src/i18n/translations/<locale>.ts,
  * the links in src/config/site.config.ts.
  */
+import { Image } from 'astro:assets';
+import sailing from '@/assets/sailing.jpg';
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
@@ -92,6 +94,9 @@ const t = useTranslations(locale);
       <p>{t('home.about.text')}</p>
       <p>{t('home.about.companies')}</p>
       <p>{t('home.about.contact')}</p>
+      <p>{t('home.about.hobbies')}</p>
+      <p>{t('home.about.fandom')}</p>
+      <Image src={sailing} alt={t('home.about.photoAlt')} widths={[400, 800, 1344]} sizes="(min-width: 720px) 672px, 100vw" class="mt-4 h-auto w-full rounded-xl" />
     </div>
   </Section>
 
