@@ -5,7 +5,7 @@
  */
 const en = {
   meta: {
-    home: { description: "I'm Software Architecture & Integration Lead at Eledio in Brno. I work on embedded development in C and programming in Python." },
+    home: { description: "Software Architecture & Integration Lead at Eledio in Brno. I design software architecture, develop firmware and connect devices to web services." },
     contact: { title: 'Contacts', description: 'Email, GitHub and LinkedIn of Richard Kubíček, Software Architecture & Integration Lead at Eledio in Brno.' },
   },
 
@@ -18,10 +18,10 @@ const en = {
   },
 
   home: {
-    title: 'Personal presentation',
-    lead: "I work on embedded development in C and programming in Python. I'm with Eledio, based in Brno.",
+    title: 'Personal website',
+    lead: "I design software architecture, develop firmware and connect devices to web services. I work at Eledio in Brno.",
     work: {
-      title: 'What I am doing',
+      title: 'What I do',
       architecture: {
         title: 'Architecture and integration',
         description:
@@ -33,7 +33,7 @@ const en = {
           'At Elekon I am in charge of developing the MOBATIME HN 60 master clock, which keeps clocks in sync in places such as schools and smaller facilities. As software lead, I also head the development of generation 4 digital clocks. Besides the time and date, they can show temperature or a stopwatch, and they can synchronize over the network using NTP.',
       },
       embedded: {
-        title: 'Programming of embedded in C',
+        title: 'Embedded development in C',
         description:
           'I write firmware and libraries in C for microcontrollers, including small chips without an FPU. I care about a small memory footprint, portability and minimal dependencies. I publish my Statistics and Software Timer libraries on PlatformIO.',
       },
@@ -114,7 +114,7 @@ const en = {
     items: {
       email: { title: 'Email', text: 'rici.kubicek+web@gmail.com' },
       github: { title: 'GitHub', text: 'github.com/rici4kubicek' },
-      linkedin: { title: 'LinkedIn', text: 'LinkedIn bio' },
+      linkedin: { title: 'LinkedIn', text: 'LinkedIn profile' },
     },
   },
 

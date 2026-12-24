@@ -3,7 +3,7 @@ import type { SiteStrings } from './en';
 
 const cs: SiteStrings = {
   meta: {
-    home: { description: 'V Eledio v Brně působím jako Software Architecture & Integration Lead. Věnuji se embedded vývoji v C a programování v Pythonu.' },
+    home: { description: 'Software Architecture & Integration Lead v Eledio v Brně. Navrhuji softwarovou architekturu, vyvíjím firmware a propojuji zařízení s webovými službami.' },
     contact: { title: 'Kontakty', description: 'E-mail, GitHub a LinkedIn: Richard Kubíček, Software Architecture & Integration Lead v Eledio v Brně.' },
   },
 
@@ -17,7 +17,7 @@ const cs: SiteStrings = {
 
   home: {
     title: 'Osobní prezentace',
-    lead: 'Věnuji se embedded vývoji v C a programování v Pythonu. Působím v Eledio v Brně.',
+    lead: 'Navrhuji softwarovou architekturu, vyvíjím firmware a propojuji zařízení s webovými službami. Působím v Eledio v Brně.',
     work: {
       title: 'Čemu se věnuji',
       architecture: {
