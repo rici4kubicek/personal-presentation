@@ -32,6 +32,7 @@ npm install
 | Photo | `src/assets/face.png` |
 | Photo in "About me" | `src/assets/sailing.jpg` |
 | Share image (1200 × 630; contains the photo, name and job title) | `src/assets/share.png` |
+| Case studies | `src/content/case-studies/en/` and `cs/` |
 | Menu and pages | `src/config/nav.config.ts` |
 | Privacy page (update its date in `src/views/PrivacyView.astro`) | `src/i18n/privacy/en.astro` and `cs.astro` |
 | Page layout | `src/views/` |
@@ -40,6 +41,13 @@ npm install
 A new project needs an entry in `site.config.ts` (repository, package or documentation link, code
 example) and its title, description, three features and the second link's label, under the same id,
 in both translation files.
+
+### Adding a case study
+
+Add a Markdown file with the same name to `src/content/case-studies/en/` and `cs/`; the name becomes
+the address (`/case-studies/<name>` and `/cs/case-studies/<name>`). Copy the header of an existing
+one: `src/content.config.ts` describes the fields, and the build fails if one is missing. The home
+page lists every case study, newest first. `draft: true` shows it in `npm run dev` only.
 
 ## Configuration
 

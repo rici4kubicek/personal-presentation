@@ -94,7 +94,7 @@ export default defineConfig({
     }),
   ],
 
-  // The site shows no code, and Shiki's inline styles don't fit the CSP below.
+  // Code is shown without colours: Shiki's inline styles don't fit the CSP below.
   markdown: { syntaxHighlight: false },
 
   vite: {

@@ -5,7 +5,7 @@
  *   localizeRoute('home', 'cs')    → '/cs/'
  *   getLocalizedStaticPaths('contact', 'contact') → params for src/pages/[lang]/[...contact].astro
  */
-import { routes, type RouteId, type RouteDefinition } from '@/config/nav.config';
+import { CASE_STUDIES_PATH, routes, type RouteId, type RouteDefinition } from '@/config/nav.config';
 import { defaultLocale, getLocaleFromPath, locales, stripLocale, type Locale } from './config';
 
 const ROUTES: Record<string, RouteDefinition> = routes;
@@ -58,13 +58,18 @@ export function localizePath(href: string, locale: Locale | string): string {
 }
 
 /**
- * hreflang alternates for the current page, or [] when the page isn't a known
- * route or only one locale is enabled.
+ * hreflang alternates for the current page, or [] when the page is neither a known
+ * route nor a case study, or only one locale is enabled.
  */
 export function getAlternates(pathname: string): { locale: Locale; href: string }[] {
   if (locales.length < 2) return [];
   const route = matchRoute(pathname);
-  if (!route) return [];
+  if (!route) {
+    // A case study has the same file name in every locale (tests/unit/case-studies.test.ts)
+    const path = stripLocale(canonicalPath(pathname));
+    if (!path.startsWith(`/${CASE_STUDIES_PATH}/`)) return [];
+    return locales.map((locale) => ({ locale, href: localizePath(path, locale) }));
+  }
   return locales.map((locale) => ({ locale, href: localizeRoute(route, locale) }));
 }
 

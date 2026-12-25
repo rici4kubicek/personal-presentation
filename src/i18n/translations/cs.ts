@@ -82,23 +82,6 @@ const cs: SiteStrings = {
           'Přijaté příspěvky do webového rozhraní pro Ansible, Terraform a další nástroje: výběr playbooku ze seznamu souborů v repozitáři místo ručního psaní cesty a český překlad.',
       },
     },
-    caseStudy: {
-      title: 'HardPy bez databáze',
-      lead: 'Případová studie z open source: nové úložiště pro nástroj na testování zařízení.',
-      problem: {
-        title: 'Problém',
-        text: 'HardPy, open-source nástroj pro testování zařízení, potřeboval ke svému běhu databázi CouchDB. Pro vývoj, ukázky a menší nasazení to byla zbytečná překážka.',
-      },
-      solution: {
-        title: 'Řešení',
-        text: 'Společné rozhraní pro úložiště a k němu nová varianta, která ukládá data do souborů JSON. Panel operátora sám pozná, které úložiště se používá.',
-      },
-      result: {
-        title: 'Výsledek',
-        text: 'HardPy jde spustit bez externí databáze a stávající instalace fungují beze změny. Úprava je součástí projektu od prosince 2025.',
-      },
-      link: 'Zobrazit pull request',
-    },
     about: {
       title: 'O mně',
       text: 'Jsem vývojář z Brna a pohybuji se na pomezí hardwaru a softwaru. Začínám u firmwaru v C, pokračuji nástroji v Pythonu a končím u integrace celého systému. Knihovny, které se mohou hodit i ostatním, zveřejňuji jako open source a přispívám do projektů, které sám používám.',
@@ -108,6 +91,15 @@ const cs: SiteStrings = {
       photoAlt: 'Plachetnice na moři v Chorvatsku, vyfocená z paluby jiné lodi',
       contact: 'Ozvěte se mi, pokud řešíte embedded vývoj, testování zařízení nebo propojení hardwaru s webovými službami.',
     },
+  },
+
+  caseStudies: {
+    badge: 'Případová studie',
+    title: 'Případové studie',
+    problem: 'Problém',
+    solution: 'Řešení',
+    result: 'Výsledek',
+    link: 'Celá případová studie',
   },
 
   contact: {
