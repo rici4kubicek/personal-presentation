@@ -1,0 +1,14 @@
+---
+/** A case study (default locale). The text is in src/content/case-studies/en/. */
+import CaseStudyView from '@/views/CaseStudyView.astro';
+import { caseStudyPaths, type CaseStudy } from '@/lib/case-studies';
+import { defaultLocale } from '@/i18n';
+
+export function getStaticPaths() {
+  return caseStudyPaths(defaultLocale);
+}
+
+const { study } = Astro.props as { study: CaseStudy };
+---
+
+<CaseStudyView study={study} locale={defaultLocale} />

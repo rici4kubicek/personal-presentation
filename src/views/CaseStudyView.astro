@@ -1,0 +1,38 @@
+---
+/** One case study. The text is a Markdown file in src/content/case-studies/<locale>/. */
+import { render } from 'astro:content';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import type { CaseStudy } from '@/lib/case-studies';
+import { getLocaleTag, localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  study: CaseStudy;
+  locale: Locale;
+}
+
+const { study, locale } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(study);
+const { title, description, date, link } = study.data;
+const month = date.toLocaleDateString(getLocaleTag(locale), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<LandingLayout title={title} description={description}>
+  <RocketHero icon="book-open" size="page" badge={`${t('caseStudies.badge')} · ${month}`} lines={[title]} lead={description} />
+
+  <Section tone="secondary" inner="">
+    {/* One column for the text and the buttons; `ch` follows the text's size. */}
+    <div class="mx-auto flex max-w-[68ch] flex-col gap-10 text-lg">
+      <div class="prose prose-lg prose-headings:font-display dark:prose-invert max-w-none">
+        <Content />
+      </div>
+      <div class="flex flex-wrap gap-4">
+        {link && <Button href={link.href} leadingIcon={link.icon}>{link.label}</Button>}
+        <Button variant="secondary" href={localizeRoute('home', locale)} leadingIcon="arrow-left">{t('notFound.backHome')}</Button>
+      </div>
+    </div>
+  </Section>
+</LandingLayout>

@@ -85,9 +85,6 @@ pprint(country_list())`,
     { id: 'hardpy', href: 'https://github.com/everypinio/hardpy/pulls?q=is%3Apr+is%3Amerged+author%3Arici4kubicek' },
     { id: 'semaphore', href: 'https://github.com/semaphoreui/semaphore/pulls?q=is%3Apr+is%3Amerged+author%3Arici4kubicek' },
   ],
-
-  /** The case study: the text is `home.caseStudy`. */
-  caseStudy: { href: 'https://github.com/everypinio/hardpy/pull/239' },
 } as const;
 
 export default siteConfig;

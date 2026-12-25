@@ -5,7 +5,7 @@
     "cleanUrls": true,
     "redirects": [
       {
-        "regex": "^/((cs/)?(contact|privacy))/$",
+        "regex": "^/((cs/)?(contact|privacy|case-studies/[^/]+))/$",
         "destination": "/:1",
         "type": 301
       }

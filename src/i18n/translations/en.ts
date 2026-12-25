@@ -84,23 +84,6 @@ const en = {
           'Merged contributions to a web interface for Ansible, Terraform and other tools: choosing a playbook from a list of files in the repository instead of typing its path, and the Czech translation.',
       },
     },
-    caseStudy: {
-      title: 'HardPy without a database',
-      lead: 'A case study from open source: new storage for a device testing tool.',
-      problem: {
-        title: 'Problem',
-        text: 'HardPy, an open-source tool for testing devices, needed a CouchDB database to run. For development, demos and smaller deployments, that was an unnecessary obstacle.',
-      },
-      solution: {
-        title: 'Solution',
-        text: 'A common storage interface, with a new option that saves data to JSON files. The operator panel detects by itself which storage is in use.',
-      },
-      result: {
-        title: 'Result',
-        text: 'HardPy can run without an external database, and existing installations work unchanged. The change has been part of the project since December 2025.',
-      },
-      link: 'View the pull request',
-    },
     about: {
       title: 'About me',
       text: "I'm a developer from Brno working where hardware meets software. I start with firmware in C, continue with tools in Python and finish with the integration of the whole system. I publish libraries that may be useful to others as open source, and I contribute to projects I use myself.",
@@ -110,6 +93,15 @@ const en = {
       photoAlt: 'A sailing yacht at sea in Croatia, photographed from the deck of another boat',
       contact: "Get in touch if you're dealing with embedded development, device testing or connecting hardware to web services.",
     },
+  },
+
+  caseStudies: {
+    badge: 'Case study',
+    title: 'Case studies',
+    problem: 'Problem',
+    solution: 'Solution',
+    result: 'Result',
+    link: 'Read the case study',
   },
 
   contact: {

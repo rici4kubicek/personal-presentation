@@ -16,6 +16,7 @@ import ProjectTile from '@/components/site/ProjectTile.astro';
 import Portrait from '@/components/site/Portrait.astro';
 import ContactTiles from '@/components/site/ContactTiles.astro';
 import siteConfig from '@/config/site.config';
+import { caseStudyHref, getCaseStudies } from '@/lib/case-studies';
 import { createPersonSchema } from '@/lib/schema';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 
@@ -25,6 +26,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const caseStudies = await getCaseStudies(locale);
 ---
 
 <LandingLayout description={t('meta.home.description')}>
@@ -67,16 +69,24 @@ const t = useTranslations(locale);
     </div>
   </Section>
 
-  <Section tone="secondary" aria-labelledby="case-study-title">
-    <SectionHead id="case-study-title" title={t('home.caseStudy.title')} lead={t('home.caseStudy.lead')} />
-    <div class="grid gap-6 lg:grid-cols-3">
-      <ProofTile icon="circle-alert" title={t('home.caseStudy.problem.title')}>{t('home.caseStudy.problem.text')}</ProofTile>
-      <ProofTile icon="wrench" title={t('home.caseStudy.solution.title')}>{t('home.caseStudy.solution.text')}</ProofTile>
-      <ProofTile icon="circle-check" title={t('home.caseStudy.result.title')}>{t('home.caseStudy.result.text')}</ProofTile>
-    </div>
-    <div class="flex justify-center">
-      <Button variant="secondary" href={siteConfig.caseStudy.href} leadingIcon="github">{t('home.caseStudy.link')}</Button>
-    </div>
+  <Section id="case-studies" tone="secondary" class="scroll-mt-16" aria-labelledby="case-studies-title">
+    <SectionHead id="case-studies-title" title={t('caseStudies.title')} />
+    {caseStudies.map((study) => (
+      <article class="flex flex-col gap-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <h3 class="font-display text-2xl font-semibold text-foreground">{study.data.title}</h3>
+          <p class="mt-2 text-lg text-foreground-muted">{study.data.description}</p>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-3">
+          <ProofTile icon="circle-alert" titleTag="h4" title={t('caseStudies.problem')}>{study.data.problem}</ProofTile>
+          <ProofTile icon="wrench" titleTag="h4" title={t('caseStudies.solution')}>{study.data.solution}</ProofTile>
+          <ProofTile icon="circle-check" titleTag="h4" title={t('caseStudies.result')}>{study.data.result}</ProofTile>
+        </div>
+        <div class="flex justify-center">
+          <Button variant="secondary" href={caseStudyHref(study, locale)} trailingIcon="arrow-right" aria-label={`${t('caseStudies.link')}: ${study.data.title}`}>{t('caseStudies.link')}</Button>
+        </div>
+      </article>
+    ))}
   </Section>
 
   <Section aria-labelledby="contributions-title">

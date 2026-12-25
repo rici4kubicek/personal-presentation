@@ -15,6 +15,9 @@ export const routes = {
   privacy: { path: 'privacy' },
 } satisfies Record<string, RouteDefinition>;
 
+/** Folder of the case study pages, the same in every locale. */
+export const CASE_STUDIES_PATH = 'case-studies';
+
 export type RouteId = keyof typeof routes;
 
 export interface NavItem {
